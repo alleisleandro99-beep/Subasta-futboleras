@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#12a150"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Subasta de fichajes</title>
+<meta name="claude:search" content="Juego de subastas de fichajes de fútbol con formación elegible y valoración OVR estilo FC para 3 a 6 personas en un mismo dispositivo. Cada participante empieza con 1.000 millones y puja por jugadores misteriosos, con cuenta atrás de 3 a 1, por posiciones en orden, de portero a delantero, más entrenador. Hay secciones de leyendas, actuales, mixto, fútbol argentino 2022–2026 y primes (jugadores en su mejor año), y al final se pueden intercambiar jugadores entre participantes. Modo online con sala y código para jugar desde casa, con propuestas de intercambio entre participantes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f1;--card:#fff;--tx:#14211a;--mu:#5d6b62;--ac:#12a150;--bd:#d9e0d8;--wa:#d9480f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1712;--card:#18241c;--tx:#eaf3ec;--mu:#9bb0a1;--ac:#3ddc84;--bd:#2a3b30;--wa:#ff8a5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1712;--card:#18241c;--tx:#eaf3ec;--mu:#9bb0a1;--ac:#3ddc84;--bd:#2a3b30;--wa:#ff8a5c;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif}
+#app{max-width:720px;margin:0 auto;padding:16px}
+h1,h2{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+button{font:inherit;border:0;border-radius:10px;padding:10px 12px;background:var(--ac);color:#04210f;font-weight:700;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+input,select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:100%;box-sizing:border-box;margin:4px 0}
+.big{font-size:44px;font-weight:800;text-align:center}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+.mu{color:var(--mu)}
+.sq{font-size:13px;color:var(--mu)}
+.lead{outline:2px solid var(--ac)}
+.c{text-align:center}
+.wk1{opacity:0;transform:translateY(12px) scale(.92);animation:wk .7s forwards}@keyframes wk{to{opacity:1;transform:none}}
+</style></head>
+<body><div id="app"></div>
+<script>
+const L="Pelé|95;Maradona|95;Johan Cruyff|85;Franz Beckenbauer|80;Zinedine Zidane|85;Ronaldo Nazário|90;Ronaldinho|80;Alfredo Di Stéfano|70;Ferenc Puskás|65;Eusébio|60;Michel Platini|65;Marco van Basten|70;Ruud Gullit|55;Roberto Baggio|60;Paolo Maldini|70;Franco Baresi|55;Cafu|45;Roberto Carlos|50;Xavi Hernández|55;Andrés Iniesta|60;Iker Casillas|50;Gianluigi Buffon|55;Lev Yashin|50;Oliver Kahn|40;Peter Schmeichel|35;Fabio Cannavaro|40;Alessandro Nesta|40;Andrea Pirlo|50;Francesco Totti|50;Alessandro Del Piero|50;Raúl González|50;Thierry Henry|65;Dennis Bergkamp|55;Rivaldo|50;Luís Figo|50;David Beckham|45;Steven Gerrard|50;Frank Lampard|45;Paul Scholes|45;Ryan Giggs|40;Roy Keane|35;Patrick Vieira|40;Wayne Rooney|45;Zlatan Ibrahimović|50;Samuel Eto’o|45;Didier Drogba|45;George Weah|35;Romário|55;Gabriel Batistuta|45;Zico|55;Garrincha|55;Bobby Charlton|40;Bobby Moore|45;George Best|45;Éric Cantona|35;Hristo Stoichkov|40;Michael Laudrup|40;Lothar Matthäus|50;Karl-Heinz Rummenigge|40;Gerd Müller|50;Philipp Lahm|40;Carles Puyol|40;Kaká|55;Fernando Torres|40;David Villa|40;Clarence Seedorf|35;Claude Makélélé|25;Petr Čech|35;Edwin van der Sar|30;Javier Zanetti|30";
+const A="Kylian Mbappé|180;Erling Haaland|180;Vinícius Jr.|150;Jude Bellingham|150;Lamine Yamal|160;Pedri|100;Gavi|70;Rodri|90;Mohamed Salah|60;Harry Kane|90;Robert Lewandowski|25;Lionel Messi|60;Cristiano Ronaldo|25;Luka Modrić|10;Kevin De Bruyne|40;Bukayo Saka|120;Rodrygo|90;Federico Valverde|100;Eduardo Camavinga|80;Aurélien Tchouaméni|80;Thibaut Courtois|40;Alisson|45;Marc-André ter Stegen|30;Gianluigi Donnarumma|55;Jan Oblak|35;Raphinha|80;Lautaro Martínez|100;Victor Osimhen|80;Rafael Leão|80;Theo Hernández|60;Trent Alexander-Arnold|70;Virgil van Dijk|40;Rúben Dias|70;William Saliba|80;Joško Gvardiol|70;Éder Militão|50;Antonio Rüdiger|30;Achraf Hakimi|70;Alphonso Davies|50;Pau Cubarsí|60;Jamal Musiala|120;Florian Wirtz|130;Joshua Kimmich|40;Declan Rice|100;Phil Foden|110;Cole Palmer|110;Martin Ødegaard|90;Bruno Fernandes|50;Son Heung-min|35;Antoine Griezmann|25;Nico Williams|80;Julián Álvarez|90;Enzo Fernández|70;Alexis Mac Allister|70;Emiliano Martínez|30;Frenkie de Jong|50;Nicolò Barella|60;Khvicha Kvaratskhelia|80;Alexander Isak|90;Viktor Gyökeres|80;Dominik Szoboszlai|70;Endrick|60;Gabriel Magalhães|70;Ousmane Dembélé|80;Michael Olise|80;Vitinha|70;Bernardo Silva|50;Marquinhos|30;Mike Maignan|40;Désiré Doué|80";
+const AG={};const parse=s=>s.split(';').map(x=>{const[a,b,c]=x.split('|');if(c)AG[a]=c;return{n:a,v:+b}});
+const POOLS={l:parse(L),a:parse(A)};const AR="Franco Armani|10|P;Agustín Rossi|10|P;Sergio Romero|5|P;Gabriel Arias|10|P;Leandro Brey|10|P;Rodrigo Rey|10|P;Guido Herrera|5|P;Sebastián Sosa|5|P;Agustín Marchesín|10|P;Marcos Rojo|15|D;Cristian Lema|15|D;Nicolás Figal|10|D;Marcos Acuña|20|D;Gonzalo Montiel|25|D;Lucas Martínez Quarta|25|D;Paulo Díaz|15|D;Leandro González Pírez|10|D;Fabricio Bustos|10|D;Luis Advíncula|10|D;Frank Fabra|10|D;Carlos Zambrano|10|D;Nicolás Valentini|10|D;Lautaro Blanco|10|D;Facundo Mura|10|D;Germán Pezzella|10|D;Milton Casco|5|D;Valentín Gómez|25|D;Elías Gómez|10|D;Gonzalo Piovi|10|D;Marcelo Weigandt|10|D;Agustín Sandez|5|D;Lautaro Di Lollo|10|D;Aaron Anselmino|30|D;Leandro Paredes|30|M;Éver Banega|10|M;Rodrigo Villagra|15|M;Equi Fernández|25|M;Kevin Zenón|15|M;Cristian Medina|20|M;Pol Fernández|10|M;Enzo Pérez|10|M;Esequiel Barco|15|M;Manuel Lanzini|10|M;Claudio Echeverri|40|M;Franco Mastantuono|60|M;Matías Kranevitter|10|M;Giuliano Galoppo|15|M;Rodrigo Aliendro|10|M;Maximiliano Meza|10|M;Juan Fernando Quintero|15|M;Santiago Ascacíbar|10|M;Federico Mancuello|5|M;Iván Marcone|10|M;Claudio Aquino|10|M;Rubén Botta|10|M;Edinson Cavani|20|F;Miguel Merentiel|20|F;Darío Benedetto|10|F;Luis Vázquez|15|F;Milton Giménez|15|F;Brian Aguirre|10|F;Exequiel Zeballos|20|F;Miguel Borja|10|F;Facundo Colidio|20|F;Pablo Solari|25|F;Lucas Beltrán|20|F;Sebastián Driussi|15|F;Maximiliano Salas|15|F;Adrián Martínez|10|F;Roger Martínez|10|F;Alan Velasco|20|F;Gabriel Ávalos|10|F;Nicolás Blandi|10|F;Adam Bareiro|10|F;Ángel Di María|35|F;Marco Ruben|5|F;Maximiliano Lovera|15|F;Lucas Pratto|5|F;Braian Romero|10|F;Guido Carrillo|5|F;Mauro Boselli|5|F;Federico Girotti|15|F;Luciano Vietto|10|F;Lucas Janson|10|F";
+POOLS.m=[...POOLS.l,...POOLS.a];const PR="Lev Yashin (1963)|100|P;Iker Casillas (2010)|110|P;Gianluigi Buffon (2006)|120|P;Manuel Neuer (2014)|130|P;Oliver Kahn (2002)|110|P;Peter Schmeichel (1999)|90|P;Edwin van der Sar (2009)|90|P;Thibaut Courtois (2022)|120|P;Gianluigi Donnarumma (2021)|100|P;Petr Čech (2005)|90|P;Franz Beckenbauer (1974)|150|D;Paolo Maldini (1994)|150|D;Franco Baresi (1990)|120|D;Fabio Cannavaro (2006)|120|D;Cafu (2002)|100|D;Roberto Carlos (2002)|100|D;Philipp Lahm (2014)|110|D;Carles Puyol (2009)|100|D;Javier Zanetti (2010)|80|D;Alessandro Nesta (2002)|100|D;Sergio Ramos (2017)|120|D;Gerard Piqué (2011)|100|D;Dani Alves (2011)|100|D;Marcelo (2015)|100|D;Virgil van Dijk (2019)|130|D;Rúben Dias (2021)|110|D;Trent Alexander-Arnold (2022)|100|D;Achraf Hakimi (2022)|100|D;Theo Hernández (2023)|100|D;Jordi Alba (2015)|90|D;Lilian Thuram (1998)|90|D;Bobby Moore (1966)|100|D;Ashley Cole (2005)|90|D;Pepe (2011)|80|D;John Terry (2005)|90|D;Rio Ferdinand (2008)|90|D;Zinedine Zidane (2002)|170|M;Xavi Hernández (2011)|140|M;Andrés Iniesta (2010)|140|M;Andrea Pirlo (2007)|120|M;Steven Gerrard (2009)|120|M;Frank Lampard (2005)|110|M;Paul Scholes (2003)|100|M;Kaká (2007)|150|M;Luka Modrić (2018)|130|M;Toni Kroos (2016)|120|M;Kevin De Bruyne (2018)|150|M;Michel Platini (1984)|140|M;Lothar Matthäus (1990)|120|M;Roy Keane (1999)|100|M;Patrick Vieira (2004)|100|M;Claude Makélélé (2004)|80|M;Sergio Busquets (2011)|100|M;Rodri (2024)|140|M;Jude Bellingham (2024)|130|M;Pedri (2021)|100|M;Ruud Gullit (1988)|120|M;Michael Ballack (2005)|90|M;Clarence Seedorf (2003)|90|M;Paul Pogba (2016)|100|M;Lionel Messi (2012)|200|F;Lionel Messi (2015)|190|F;Cristiano Ronaldo (2008)|180|F;Cristiano Ronaldo (2014)|180|F;Ronaldo Nazário (1997)|190|F;Ronaldinho (2005)|170|F;Diego Maradona (1986)|200|F;Pelé (1970)|200|F;Johan Cruyff (1974)|170|F;Thierry Henry (2004)|150|F;Marco van Basten (1989)|160|F;Romário (1994)|140|F;Zlatan Ibrahimović (2012)|120|F;Neymar (2015)|160|F;Kylian Mbappé (2022)|190|F;Erling Haaland (2023)|180|F;Robert Lewandowski (2020)|150|F;Luis Suárez (2016)|130|F;Karim Benzema (2022)|150|F;Mohamed Salah (2018)|140|F;Harry Kane (2018)|130|F;Gerd Müller (1970)|140|F;Eusébio (1966)|140|F;Ferenc Puskás (1960)|130|F;Alfredo Di Stéfano (1957)|140|F;Garrincha (1962)|130|F;George Best (1968)|120|F;Roberto Baggio (1994)|130|F;Dennis Bergkamp (1998)|120|F;Gabriel Batistuta (1995)|110|F;Luís Figo (2001)|130|F;Ángel Di María (2014)|100|F;Samuel Eto’o (2009)|110|F;Didier Drogba (2010)|110|F;Franck Ribéry (2013)|120|F;Arjen Robben (2013)|120|F;Lamine Yamal (2025)|160|F;Vinícius Jr. (2024)|170|F;Raúl (1999)|110|F;Andriy Shevchenko (2004)|120|F;Rivaldo (1999)|130|F";
+POOLS.r=parse(AR);POOLS.p=parse(PR);
+const OV={l:[98,97,94,93,96,96,93,92,91,91,91,90,90,90,92,90,90,90,90,90,90,91,94,90,90,91,90,90,90,90,90,91,90,91,91,87,90,89,89,88,88,89,89,90,89,89,89,91,90,90,91,90,91,90,88,89,89,90,89,91,89,89,90,88,88,88,88,88,88,88],a:[91,91,90,90,88,86,83,91,89,90,88,88,86,85,88,87,86,88,84,84,89,89,87,88,87,86,89,87,86,85,87,89,88,87,85,85,85,86,83,82,86,87,87,86,87,86,87,87,86,86,85,85,84,85,87,86,86,86,86,85,83,77,86,87,84,85,87,86,87,82],r:[79,76,74,76,72,74,72,72,77,76,75,72,80,79,79,77,73,73,74,73,73,74,73,72,76,72,74,72,71,72,68,71,74,82,76,74,77,72,74,74,75,76,77,75,77,73,74,74,75,78,73,72,72,73,74,80,77,76,72,71,72,74,77,75,76,75,79,75,75,76,77,72,72,72,83,71,73,73,72,71,71,74,74,72],p:[96,93,94,94,94,93,91,92,90,92,96,96,94,94,93,93,93,93,90,93,92,92,92,91,92,90,89,89,88,90,90,93,91,90,92,91,97,94,94,93,93,92,92,95,91,91,93,95,94,92,91,90,91,92,91,88,93,91,90,89,98,97,96,96,98,96,98,99,97,95,96,95,92,94,95,95,95,94,94,92,91,95,95,94,95,94,94,94,93,92,94,90,92,91,93,93,92,95,93,94,95]};
+for(const k in OV)if(OV[k].length==POOLS[k].length)POOLS[k].forEach((x,i)=>x.o=OV[k][i]);
+const CC={l:"BR|Santos;AR|Napoli;NL|Ajax;DE|Bayern Múnich;FR|Real Madrid;BR|Inter;BR|Barcelona;AR|Real Madrid;HU|Real Madrid;PT|Benfica;FR|Juventus;NL|Milan;NL|Milan;IT|Juventus;IT|Milan;IT|Milan;BR|Milan;BR|Real Madrid;ES|Barcelona;ES|Barcelona;ES|Real Madrid;IT|Juventus;RU|Dinamo Moscú;DE|Bayern Múnich;DK|Manchester United;IT|Juventus;IT|Milan;IT|Milan;IT|Roma;IT|Juventus;ES|Real Madrid;FR|Arsenal;NL|Arsenal;BR|Barcelona;PT|Real Madrid;GB|Manchester United;GB|Liverpool;GB|Chelsea;GB|Manchester United;GB|Manchester United;IE|Manchester United;FR|Arsenal;GB|Manchester United;SE|Milan;CM|Barcelona;CI|Chelsea;LR|Milan;BR|Barcelona;AR|Fiorentina;BR|Flamengo;BR|Botafogo;GB|Manchester United;GB|West Ham;GB|Manchester United;FR|Manchester United;BG|Barcelona;DK|Barcelona;DE|Bayern Múnich;DE|Bayern Múnich;DE|Bayern Múnich;DE|Bayern Múnich;ES|Barcelona;BR|Milan;ES|Liverpool;ES|Barcelona;NL|Milan;FR|Chelsea;CZ|Chelsea;NL|Manchester United;AR|Inter",a:"FR|Real Madrid;NO|Manchester City;BR|Real Madrid;GB|Real Madrid;ES|Barcelona;;;ES|Manchester City;EG|Liverpool;GB|Bayern Múnich;PL|Barcelona;AR|Inter Miami;;;BE|Manchester City;GB|Arsenal;;UY|Real Madrid;;;BE|Real Madrid;BR|Liverpool;DE|Barcelona;IT|Manchester City;SI|Atlético de Madrid;;AR|Inter;NG|Galatasaray;;;GB|Real Madrid;NL|Liverpool;PT|Manchester City;FR|Arsenal;;;;;;;;DE|Liverpool;DE|Bayern Múnich;;GB|Manchester City;;NO|Arsenal;PT|Manchester United;;;;;;;AR|Aston Villa;;;;;;;;;FR|PSG;;;PT|Manchester City;;FR|Milan;",p:"RU|Dinamo Moscú;ES|Real Madrid;IT|Juventus;DE|Bayern Múnich;DE|Bayern Múnich;DK|Manchester United;NL|Manchester United;BE|Real Madrid;IT|Milan;CZ|Chelsea;DE|Bayern Múnich;IT|Milan;IT|Milan;IT|Juventus;BR|Roma;BR|Real Madrid;DE|Bayern Múnich;ES|Barcelona;AR|Inter;IT|Lazio;ES|Real Madrid;ES|Barcelona;BR|Barcelona;BR|Real Madrid;NL|Liverpool;PT|Manchester City;GB|Liverpool;MA|PSG;FR|Milan;ES|Barcelona;FR|Parma;GB|West Ham;GB|Arsenal;PT|Real Madrid;GB|Chelsea;GB|Manchester United;FR|Real Madrid;ES|Barcelona;ES|Barcelona;IT|Milan;GB|Liverpool;GB|Chelsea;GB|Manchester United;BR|Milan;HR|Real Madrid;DE|Real Madrid;BE|Manchester City;FR|Juventus;DE|Inter;IE|Manchester United;FR|Arsenal;FR|Chelsea;ES|Barcelona;ES|Manchester City;GB|Real Madrid;ES|Barcelona;NL|Milan;DE|Bayern Múnich;NL|Milan;FR|Juventus;AR|Barcelona;AR|Barcelona;PT|Manchester United;PT|Real Madrid;BR|Barcelona;BR|Barcelona;AR|Napoli;BR|Santos;NL|Barcelona;FR|Arsenal;NL|Milan;BR|Barcelona;SE|PSG;BR|Barcelona;FR|PSG;NO|Manchester City;PL|Bayern Múnich;UY|Barcelona;FR|Real Madrid;EG|Liverpool;GB|Tottenham;DE|Bayern Múnich;PT|Benfica;HU|Real Madrid;AR|Real Madrid;BR|Botafogo;GB|Manchester United;IT|Juventus;NL|Arsenal;AR|Fiorentina;PT|Real Madrid;AR|Real Madrid;CM|Barcelona;CI|Chelsea;FR|Bayern Múnich;NL|Bayern Múnich;ES|Barcelona;BR|Real Madrid;ES|Real Madrid;UA|Milan;BR|Barcelona"};
+for(const k in CC){const a=CC[k].split(';');if(a.length==POOLS[k].length)POOLS[k].forEach((x,i)=>{const[c,l]=(a[i]||'').split('|');if(c){x.cc=c;x.cl=l}})}
+function WK(c){
+ const cc=c.cc||'',fl=cc?[...cc].map(x=>String.fromCodePoint(127397+x.charCodeAt(0))).join(''):'';
+ let cn=cc;try{cn=new Intl.DisplayNames(['es'],{type:'region'}).of(cc)}catch(e){}
+ const it=(t,d)=>`<div class="wk1" style="animation-delay:${d}s">${t}</div>`;
+ return `<div class="c" style="min-height:200px">${it(`<span style="font-size:46px">${fl}</span><br>${esc(cn)}`,0)}${it(esc(SL[G.s]),1.1)}${it(esc(c.cl||''),2.2)}${it(`<h2 style="margin:6px 0">${esc(c.n)}</h2>`,3.3)}${it(`<span style="font-size:56px;font-weight:800;color:#e0a800">${c.o}</span> <span class="mu">OVR</span>`,4.6)}</div>`;
+}
+function botPlan(){
+ clearTimeout(G.bt);
+ if(G.rev||!G.cur||!G.bw)return;
+ const nb=G.lead<0?G.base:G.price+5;
+ const c=G.ps.map((p,i)=>({p,i})).filter(({p,i})=>p.bot&&p.sq.length==G.s&&G.lead!=i&&nb<=Math.min(G.bw[i],mx(p)));
+ if(!c.length){if(G.lead<0&&!G.ps.some(p=>!p.bot&&p.sq.length==G.s))G.bt=setTimeout(()=>{if(G.lead<0&&!G.rev)nxt()},1500);return}
+ const b=c[Math.floor(Math.random()*c.length)];
+ G.bt=setTimeout(()=>{const n2=G.lead<0?G.base:G.price+5;if(G.rev||G.lead==b.i||n2>Math.min(G.bw[b.i],mx(b.p)))return;bid(b.i,n2+(Math.random()<.25?5:0))},700+Math.random()*1300);
+}
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CO="Alex Ferguson|40;Pep Guardiola|60;José Mourinho|45;Carlo Ancelotti|55;Jürgen Klopp|50;Diego Simeone|40;Arrigo Sacchi|35;Vicente del Bosque|35;Hansi Flick|35;Luis Enrique|40;Mikel Arteta|35;Xabi Alonso|45;Mauricio Pochettino|30;Lionel Scaloni|35;Marcelo Bielsa|30;Arsène Wenger|40;Marcello Lippi|30;Fabio Capello|30;Jupp Heynckes|30;Antonio Conte|30;Unai Emery|30;Rinus Michels|30";
+const PT={P:"Casillas|Buffon|Yashin|Kahn|Schmeichel|Čech|van der Sar|Courtois|Alisson|ter Stegen|Donnarumma|Oblak|Emiliano|Maignan",D:"Beckenbauer|Maldini|Baresi|Cafu|Roberto Carlos|Cannavaro|Nesta|Moore|Lahm|Puyol|Zanetti|Theo|Trent|van Dijk|Rúben Dias|Saliba|Gvardiol|Militão|Rüdiger|Hakimi|Davies|Cubarsí|Magalhães|Marquinhos",M:"Zidane|Platini|Gullit|Xavi|Iniesta|Pirlo|Gerrard|Lampard|Scholes|Keane|Vieira|Makélélé|Matthäus|Seedorf|Figo|Beckham|Zico|Kaká|Pedri|Gavi|Rodri|De Bruyne|Valverde|Camavinga|Tchouaméni|Musiala|Wirtz|Kimmich|Declan|Foden|Palmer|Ødegaard|Bruno|Enzo|Mac Allister|Frenkie|Barella|Szoboszlai|Vitinha|Bernardo|Modrić|Bellingham"};
+const FD={'4-3-3':'POR,LD,DFC,DFC,LI,MCD,MC,MCO,ED,DC,EI','4-4-2':'POR,LD,DFC,DFC,LI,MD,MC,MC,MI,DC,DC','4-2-3-1':'POR,LD,DFC,DFC,LI,MCD,MCD,MD,MCO,MI,DC','4-1-4-1':'POR,LD,DFC,DFC,LI,MCD,MD,MC,MC,MI,DC','4-5-1':'POR,LD,DFC,DFC,LI,MD,MC,MC,MC,MI,DC','3-5-2':'POR,DFC,DFC,DFC,CAD,MC,MCD,MC,CAI,DC,DC','3-4-3':'POR,DFC,DFC,DFC,CAD,MC,MC,CAI,ED,DC,EI','5-3-2':'POR,LD,DFC,DFC,DFC,LI,MC,MC,MC,DC,DC'};
+const LB={POR:'Portero',LD:'Lateral derecho',LI:'Lateral izquierdo',DFC:'Defensa central',CAD:'Carrilero derecho',CAI:'Carrilero izquierdo',MD:'Mediocampista derecho',MI:'Mediocampista izquierdo',MC:'Mediocentro',MCD:'Mediocentro defensivo',MCO:'Mediocampista ofensivo',ED:'Extremo derecho',EI:'Extremo izquierdo',DC:'Delantero centro'};
+const LG={POR:'P',LD:'D',LI:'D',DFC:'D',CAD:'D',CAI:'D',MD:'M',MI:'M',MC:'M',MCD:'M',MCO:'M',ED:'F',EI:'F',DC:'F'};
+let SL,GR;
+function setF(k){const a=(FD[k]||FD['4-3-3']).split(',');SL=[...a.map(x=>LB[x]),'Entrenador'];GR=[...a.map(x=>LG[x]),'T']}
+setF('4-3-3');
+const PX={};for(const g in PT)PX[g]=PT[g].split('|');
+const grp=n=>{if(AG[n])return AG[n];for(const g in PX)if(PX[g].some(t=>n.includes(t)))return g;return'F'};
+const rnd=a=>a.sort(()=>Math.random()-.5);const bk=n=>n.split(' (')[0];
+let G,ON=0,HOST=0,ME=0,CODE='',DB=null,UID='',UNS=[];
+function setup(n=1,bt=3){
+ UNS.forEach(f=>f());UNS=[];ON=0;HOST=0;
+ $('#app').innerHTML=`<h1>⚽ Subasta de fichajes</h1><div class="card"><label>Jugadores (personas)</label>
+ <select id="n" onchange="setup(+this.value,+$('#bt').value)">${[1,2,3,4,5,6,7,8].map(k=>`<option ${k==n?'selected':''}>${k}</option>`).join('')}</select><label>Bots (rivales controlados por el juego)</label><select id="bt" onchange="setup(+$('#n').value,+this.value)">${Array.from({length:9-n},(_,k)=>k).filter(k=>n+k>=2).map(k=>`<option ${k==Math.min(Math.max(bt,2-n),8-n)?'selected':''}>${k}</option>`).join('')}</select>
+ ${Array.from({length:n},(_,i)=>`<input class="u" maxlength="16" placeholder="Usuario ${i+1}">`).join('')}
+ <label>Formación</label><select id="fm">${Object.keys(FD).map(k=>`<option>${k}</option>`).join('')}</select><label>Sección</label><select id="m"><option value="l">Leyendas</option><option value="a">Actuales</option><option value="m">Mixto</option><option value="r">Fútbol argentino 2022–2026</option><option value="p">Primes</option></select>
+ <p class="mu">Cada participante tiene 1.000 M. Se ficha por posiciones según la formación elegida y al final el entrenador. En cada ronda se subastan jugadores de ese puesto hasta que todos tengan uno. Todo en un mismo dispositivo.</p>
+ <button onclick="start()" style="width:100%">Empezar subasta</button><button class="g" onclick="onl()" style="width:100%;margin-top:8px">🌐 Jugar online (sala con código)</button></div>`;
+}
+function start(){
+ setF($('#fm').value);
+ const us=[...document.querySelectorAll('.u')].map((e,i)=>e.value.trim()||'Jugador '+(i+1));
+ const sec=POOLS[$('#m').value],dk={T:rnd(parse(CO))};
+ for(const g of['P','D','M','F'])dk[g]=rnd(sec.filter(x=>grp(x.n)==g));
+ T={a:0,b:1,pa:0,pb:0,m:0,p:0,log:[]};G={sec,ps:[...us.map(n=>({n,b:1000,sq:[]})),...Array.from({length:+$('#bt').value},(_,i)=>({n:'🤖 Bot '+(i+1),b:1000,sq:[],bot:1}))],dk,used:new Set(),s:0,cur:null,price:0,lead:-1,cnt:0,rev:null};
+ nxt();
+}
+function take(g){
+ let c;
+ while((c=G.dk[g].pop())&&G.used.has(bk(c.n)));
+ if(!c&&g!='T'){const S=G.sec||POOLS.m,f=(q,z)=>rnd(q.filter(x=>!G.used.has(bk(x.n))&&(!z||grp(x.n)==g)))[0];c=f(S,1)||f(POOLS.m,1)||f(S)||f(POOLS.m)}
+ return c;
+}
+function nxt(){
+ clearInterval(G.t);G.rev=null;
+ while(G.s<12&&G.ps.every(p=>p.sq.length>G.s))G.s++;
+ if(G.s>=12)return fin();
+ const c=take(GR[G.s]);if(!c)return fin();
+ G.used.add(bk(c.n));G.cur=c;
+ G.base=Math.random()<.5?c.v:5*(1+Math.floor(Math.random()*30));
+ G.price=G.base;G.lead=-1;G.cnt=0;G.bw=G.ps.map(p=>p.bot?Math.max(5*Math.round(G.cur.v*(.5+Math.random()*1.1)/5),Math.random()<.4?G.base:0):0);draw();botPlan();
+}
+const mx=p=>p.b-5*(11-G.s);
+function bid(i,a){
+ if(ON&&!HOST)return sendBid(a);
+ if(G.rev||G.lead==i)return;
+ G.price=a;G.lead=i;G.cnt=3;clearInterval(G.t);
+ G.t=setInterval(()=>{G.cnt--;if(G.cnt<1){clearInterval(G.t);sell()}else draw()},1000);
+ draw();botPlan();
+}
+function sell(){
+ const p=G.ps[G.lead];p.b-=G.price;p.sq.push({n:G.cur.n,pay:G.price,v:G.cur.v,o:G.cur.o,sl:G.s});
+ G.rev={w:p.n};draw();setTimeout(nxt,G.cur.o>86?7200:2800);
+}
+function draw(){
+ const c=G.cur,r=G.rev,nb=G.lead<0?G.base:G.price+5;
+ const top=`<div class="card"><div class="mu c">Ronda ${G.s+1}/12 · ${SL[G.s]}</div>
+ <div class="c" style="font-size:52px">${r?'🔨':'❓'}</div>
+ ${r&&c.o>86?WK(c):`${c.o?`<div class="c"><span style="font-size:44px;font-weight:800;color:${c.o>86?'#e0a800':'var(--ac)'}">${c.o>86&&!r?'??':c.o}</span> <span class="mu">OVR</span></div>`:''}<h2 class="c">${r?esc(c.n):(G.s==11?'Entrenador misterioso':'Jugador misterioso')}</h2>`}
+ <div class="big">${G.price} M</div>
+ ${!r&&G.lead>=0?`<div class="big" style="color:var(--wa)">${G.cnt}</div>`:''}
+ <p class="c mu">${r?`Fichado por <b>${esc(r.w)}</b> · valor de referencia: ${c.v} M`:G.lead<0?'Precio de salida al azar · puja para llevártelo':`Va ganando <b>${esc(G.ps[G.lead].n)}</b>`}</p>
+ ${!r&&G.lead<0&&(!ON||HOST)?'<button class="g" style="width:100%" onclick="nxt()">Nadie lo quiere · siguiente</button>':''}</div>`;
+ const ps=G.ps.map((p,i)=>{
+  const el=p.sq.length==G.s,dis=!!r||!el||G.lead==i||(ON&&i!=ME)||p.bot;
+  return `<div class="card ${G.lead==i&&!r?'lead':''}"><b>${esc(p.n)}</b> <span class="mu">· ${p.b} M${el?'':' · ya tiene '+SL[G.s].toLowerCase()}</span>
+  <div class="row" style="margin:8px 0">${[0,5,10].map(k=>{const a=nb+k;return `<button ${dis||a>mx(p)?'disabled':''} onclick="bid(${i},${a})">${a} M</button>`}).join('')}</div>
+  <div class="sq">${p.sq.map(s=>esc(s.n)+' ('+s.pay+')').join(' · ')}</div></div>`}).join('');
+ $('#app').innerHTML=`<h1>⚽ Subasta${ON?' · sala '+CODE:''}</h1>${top}${ps}`;if(ON&&HOST)pub();
+}
+function fin(){
+ if(ON&&HOST){G.done=1;pub(1)}
+ const rk=G.ps.map(p=>({...p,tv:p.sq.reduce((a,s)=>a+s.v,0)})).sort((a,b)=>b.tv-a.tv);
+ $('#app').innerHTML=`<h1>🏆 Subasta terminada</h1><p class="mu">Ordenado por valor de referencia del equipo.</p>`+rk.map((p,i)=>`<div class="card"><b>${i==0?'🏆 ':''}${esc(p.n)}</b> <span class="mu">· valor ${p.tv} M · sobran ${p.b} M</span><div class="sq" style="margin-top:6px">${p.sq.map(s=>SL[s.sl]+': '+esc(s.n)+(s.o?' · OVR '+s.o:'')+' ('+s.pay+' M)').join('<br>')||'Sin jugadores'}</div></div>`).join('')+`<div id="tr"></div><p class="mu">${T.log.map(esc).join('<br>')}</p><button style="width:100%" onclick="setup()">Nueva partida</button>`;ON?to():(G.ps.filter(p=>!p.bot).length>1&&tr());
+}
+let T={a:0,b:1,pa:0,pb:0,m:0,p:0,log:[]};
+const sel=(arr,v,f)=>`<select onchange="${f}(+this.value)">${arr.map((x,i)=>`<option value="${i}" ${i==v?'selected':''}>${x}</option>`).join('')}</select>`;
+const ta=v=>{T.a=v;T.pa=0;T.p=0;tr()},tb=v=>{T.b=v;T.pb=0;T.p=0;tr()},tpa=v=>{T.pa=v;T.p=0;tr()},tpb=v=>{T.pb=v;T.p=0;tr()};
+function tr(){
+ const A=G.ps[T.a],B=G.ps[T.b],nm=G.ps.map(p=>esc(p.n)),pl=p=>p.sq.map(s=>esc(SL[s.sl]+': '+s.n)),x=A.sq[T.pa],y=B.sq[T.pb];
+ $('#tr').innerHTML=`<div class="card"><h2>🔁 Intercambios</h2><label>Participante A</label>${sel(nm,T.a,'ta')}${sel(pl(A),T.pa,'tpa')}<label>Participante B</label>${sel(nm,T.b,'tb')}${sel(pl(B),T.pb,'tpb')}<label>Dinero que A paga a B (M; negativo si paga B)</label><input type="number" step="5" value="${T.m}" onchange="T.m=+this.value;T.p=0;tr()">${T.err?`<p style="color:var(--wa)">${T.err}</p>`:''}${T.p?`<p><b>${esc(B.n)}</b>, ¿aceptas dar a ${esc(y.n)} por ${esc(x.n)}${T.m?' y que '+esc(T.m>0?A.n:B.n)+' pague '+Math.abs(T.m)+' M':''}?</p><div class="row"><button onclick="ok()">Aceptar</button><button class="g" onclick="T.p=0;tr()">Rechazar</button></div>`:`<button style="width:100%;margin-top:8px" ${T.a==T.b?'disabled':''} onclick="T.p=1;T.err='';tr()">Proponer</button>`}</div>`;
+}
+function ok(){
+ const A=G.ps[T.a],B=G.ps[T.b],m=T.m,x=A.sq[T.pa],y=B.sq[T.pb];
+ if(A.b-m<0||B.b+m<0){T.p=0;T.err='Saldo insuficiente';return tr()}
+ [x.sl,y.sl]=[y.sl,x.sl];A.sq[T.pa]=y;B.sq[T.pb]=x;A.b-=m;B.b+=m;
+ T.log.push(`${A.n} ⇄ ${B.n}: ${x.n} por ${y.n}${m?` (${m>0?A.n:B.n} paga ${Math.abs(m)} M)`:''}`);
+ T.p=0;T.m=0;T.pa=0;T.pb=0;T.err='';fin();
+}
+let PL=[],SEC='l',FM='4-3-3';
+const er=t=>{$('#er').textContent=t};
+async function dbi(){try{if(!DB){DB=await claude.use('db');const u=await claude.use('user');UID=u?await u.id():''}}catch(e){}return !!(DB&&UID)}
+function onl(){
+ $('#app').innerHTML=`<h1>🌐 Jugar online</h1><div class='card'><label>Tu nombre</label><input id='nm' maxlength='16' placeholder='Tu nombre'><label>Formación (la elige el anfitrión)</label><select id='fm'>${Object.keys(FD).map(k=>`<option>${k}</option>`).join('')}</select><label>Sección (la elige el anfitrión)</label><select id='m'><option value='l'>Leyendas</option><option value='a'>Actuales</option><option value='m'>Mixto</option><option value='r'>Fútbol argentino 2022–2026</option><option value='p'>Primes</option></select><button style='width:100%;margin:8px 0' onclick='mk()'>Crear sala (soy el anfitrión)</button><label>Código de una sala</label><input id='cd' maxlength='6' placeholder='ABCD' value='${esc(location.hash.slice(1).toUpperCase())}'><button class='g' style='width:100%;margin-top:8px' onclick='jn()'>Unirme a la sala</button><p id='er' class='mu'></p></div><button class='g' onclick='setup()'>← Volver</button>`;
+}
+async function mk(){
+ const n=$('#nm').value.trim()||'Anfitrión';SEC=$('#m').value;FM=$('#fm').value;
+ if(!await dbi())return er('El modo online no está disponible: abre la página con tu cuenta de Claude.');
+ CODE=Math.random().toString(36).slice(2,6).toUpperCase();ON=1;HOST=1;
+ try{await DB.doc('rooms/'+CODE).set({host:UID,sec:SEC});await DB.doc('rooms/'+CODE+'/players/'+UID).set({n,t:Date.now()})}catch(e){ON=0;return er('No se pudo crear la sala.')}
+ lobby();
+}
+async function jn(){
+ const n=$('#nm').value.trim()||'Jugador';CODE=$('#cd').value.trim().toUpperCase();
+ if(!await dbi())return er('El modo online no está disponible: abre la página con tu cuenta de Claude.');
+ try{const r=await DB.doc('rooms/'+CODE).get();if(!r.exists)return er('No existe esa sala.');
+  HOST=r.data().host==UID?1:0;ON=1;SEC=r.data().sec;
+  await DB.doc('rooms/'+CODE+'/players/'+UID).set({n,t:Date.now()})}catch(e){ON=0;return er('No se pudo entrar a la sala.')}
+ lobby();
+}
+function lobby(){
+ UNS.forEach(f=>f());UNS=[];
+ UNS.push(DB.collection('rooms/'+CODE+'/players').onSnapshot(s=>{PL=s.docs.map(d=>({u:d.id,...d.data()})).sort((a,b)=>a.t-b.t);if(!G||!G.on)lobbyDraw()}));
+ UNS.push(DB.doc('rooms/'+CODE).onSnapshot(s=>{const d=s.data();if(HOST||!d||!d.g)return;ME=d.g.ps.findIndex(p=>p.u==UID);setF(d.g.f);G={on:1,...d.g,cur:{n:d.g.cn,v:d.g.cv,o:d.g.o,cc:d.g.cc,cl:d.g.cl}};d.g.done?fin():draw()}));
+ UNS.push(DB.collection('rooms/'+CODE+'/trades').onSnapshot(s=>{TL=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.k-a.k);s.docChanges().forEach(c=>{if(HOST&&c.type!='removed'&&G&&G.on&&c.doc.data().st=='acc')ht(c.doc.id,c.doc.data())});if(G&&G.done)to()}));
+ if(HOST)UNS.push(DB.collection('rooms/'+CODE+'/bids').onSnapshot(s=>s.docChanges().forEach(c=>{if(c.type!='removed')hb(c.doc.id,c.doc.data())})));
+}
+function lobbyDraw(){
+ $('#app').innerHTML=`<h1>🌐 Sala ${esc(CODE)}</h1><div class='card'><p>Comparte el enlace de esta página y el código <b>${esc(CODE)}</b>. Quien lo abra entra en «Jugar online» y pone el código.</p>${PL.map(p=>`<div>• ${esc(p.n)}${p.u==UID?' (tú)':''}</div>`).join('')}<p class='mu'>${PL.length}/6 participantes (mínimo 3)</p>${HOST?`<button style='width:100%' ${PL.length<3||PL.length>6?'disabled':''} onclick='go()'>Empezar subasta</button>`:`<p class='mu'>Esperando a que el anfitrión empiece…</p>`}</div>`;
+}
+function go(){
+ setF(FM);const sec=POOLS[SEC],dk={T:rnd(parse(CO))};
+ for(const g of['P','D','M','F'])dk[g]=rnd(sec.filter(x=>grp(x.n)==g));
+ G={on:1,f:FM,sec,t0:Date.now(),seen:{},ps:PL.map(p=>({u:p.u,n:p.n,b:1000,sq:[]})),dk,used:new Set(),s:0,cur:null,price:0,lead:-1,cnt:0,rev:null};
+ ME=G.ps.findIndex(p=>p.u==UID);T.log=[];nxt();
+}
+function pub(d){
+ const r=G.rev;
+ DB.doc('rooms/'+CODE).update({g:{f:G.f,o:G.cur?G.cur.o||0:0,ps:G.ps,s:G.s,price:G.price,base:G.base,lead:G.lead,cnt:G.cnt,rev:G.rev,cn:r?G.cur.n:'',cv:r?G.cur.v:0,cc:r?G.cur.cc||'':'',cl:r?G.cur.cl||'':'',done:d?1:0}}).catch(()=>{});
+}
+function sendBid(a){DB.doc('rooms/'+CODE+'/bids/'+UID).set({a,k:Date.now()}).catch(()=>{})}
+function hb(u,d){
+ if(!G||!G.on||!d||d.k<G.t0||G.seen[u]==d.k)return;G.seen[u]=d.k;
+ const i=G.ps.findIndex(p=>p.u==u);if(i<0)return;
+ const p=G.ps[i],nb=G.lead<0?G.base:G.price+5;
+ if(G.rev||G.lead==i||p.sq.length!=G.s||d.a<nb||d.a%5||d.a>mx(p))return;
+ bid(i,d.a);
+}
+let TL=[];
+const opa=v=>{T.pa=v-1;to()},opb=v=>{T.pb=v-1;to()},otb=j=>{T.b=G.ps.map((p,i)=>i).filter(i=>i!=ME)[j];T.pb=0;to()};
+function to(){
+ if(!$('#tr')||ME<0)return;
+ const oth=G.ps.map((p,i)=>i).filter(i=>i!=ME&&!G.ps[i].bot);if(!oth.length){$('#tr').innerHTML='';return}if(!oth.includes(T.b))T.b=oth[0];
+ const me=G.ps[ME],B=G.ps[T.b],pl=p=>p.sq.map(s=>esc(SL[s.sl]+': '+s.n)),nmu=u=>{const p=G.ps.find(p=>p.u==u);return p?esc(p.n):'?'};
+ if(T.pa>=me.sq.length)T.pa=0;if(T.pb>=B.sq.length)T.pb=0;
+ const st={open:'abierta',acc:'procesando…',done:'✅ hecho',no:'❌ rechazada',fail:'⚠️ no válida'};
+ $('#tr').innerHTML=`<div class='card'><h2>🔁 Intercambios</h2><label>Con quién</label>${sel(oth.map(i=>esc(G.ps[i].n)),oth.indexOf(T.b),'otb')}<label>Yo doy</label>${sel(['— nada (solo dinero) —',...pl(me)],T.pa+1,'opa')}<label>Quiero</label>${sel(['— nada (solo dinero) —',...pl(B)],T.pb+1,'opb')}<label>Dinero que yo pago (M; negativo = me pagan)</label><input type='number' step='5' value='${T.m}' onchange='T.m=+this.value;to()'><button style='width:100%;margin-top:8px' onclick='prop()'>Proponer</button>${T.err?`<p style='color:var(--wa)'>${T.err}</p>`:''}</div>`+TL.slice(0,12).map((t,j)=>`<div class='card'>${nmu(t.f)} → ${nmu(t.t)}: ${t.x?'da '+esc(t.x):'no da jugador'}${t.y?' y pide '+esc(t.y):''}${t.m>0?' + paga '+t.m+' M':t.m<0?' + pide '+(-t.m)+' M':''} · <b>${st[t.st]||''}</b>${t.st=='open'&&t.t==UID?` <button onclick='ans(${j},1)'>Aceptar</button> <button class='g' onclick='ans(${j},0)'>Rechazar</button>`:''}${t.st=='open'&&t.f==UID?` <button class='g' onclick='ans(${j},0)'>Cancelar</button>`:''}</div>`).join('');
+}
+function prop(){
+ const A=G.ps[ME],B=G.ps[T.b],x=A.sq[T.pa],y=B.sq[T.pb],m=T.m||0;
+ if(!x&&!y){T.err='Elige al menos un jugador';return to()}
+ if(A.b-m<0||B.b+m<0){T.err='Saldo insuficiente';return to()}
+ T.err='';
+ DB.collection('rooms/'+CODE+'/trades').add({f:UID,t:B.u,x:x?x.n:'',y:y?y.n:'',m,st:'open',k:Date.now()}).catch(()=>{});
+ T.m=0;to();
+}
+function ans(j,ok){DB.doc('rooms/'+CODE+'/trades/'+TL[j].id).update({st:ok?'acc':'no'}).catch(()=>{})}
+function ht(id,d){
+ const A=G.ps.find(p=>p.u==d.f),B=G.ps.find(p=>p.u==d.t),ref=DB.doc('rooms/'+CODE+'/trades/'+id);
+ const xi=A?A.sq.findIndex(s=>s.n==d.x):-1,yi=B?B.sq.findIndex(s=>s.n==d.y):-1,m=d.m;
+ if(!A||!B||A==B||(!d.x&&!d.y)||(d.x&&xi<0)||(d.y&&yi<0)||!Number.isFinite(m)||A.b-m<0||B.b+m<0)return ref.update({st:'fail'}).catch(()=>{});
+ const x=d.x?A.sq.splice(xi,1)[0]:null,y=d.y?B.sq.splice(yi,1)[0]:null;
+ if(x&&y)[x.sl,y.sl]=[y.sl,x.sl];
+ if(y)A.sq.push(y);if(x)B.sq.push(x);
+ A.b-=m;B.b+=m;ref.update({st:'done'}).catch(()=>{});fin();
+}
+/* ===== Online P2P (PeerJS): sin cuentas ni servidor propio ===== */
+let PE=null,CN=[],GC=null,LS=null,BT=0;
+const SEND=m=>{if(GC&&GC.open)GC.send(m)};
+const mkPeer=id=>new Promise((ok,no)=>{const p=id?new Peer(id,{debug:0}):new Peer({debug:0});p.on('open',()=>ok(p));p.on('error',no)});
+const lost=t=>{ON=0;HOST=0;$('#app').innerHTML=`<h1>🌐 Online</h1><div class="card"><p>${t}</p><button style="width:100%" onclick="setup()">Volver</button></div>`};
+async function mk(){
+ const n=$('#nm').value.trim()||'Anfitrión';SEC=$('#m').value;FM=$('#fm').value;
+ if(typeof Peer=='undefined')return er('No se pudo cargar el modo online. Revisa tu conexión.');
+ er('Creando sala…');G=null;
+ CODE=Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'X');
+ try{PE=await mkPeer('subasta-'+CODE)}catch(e){return er('No se pudo crear la sala. Prueba otra vez.')}
+ UID=PE.id;ON=1;HOST=1;CN=[];BT=0;PL=[{u:UID,n,t:Date.now()}];UNS.push(()=>PE.destroy());
+ PE.on('connection',c=>{
+  c.on('data',m=>{
+   if(m.t!='join')return hm(c.peer,m);
+   const n=String(m.n||'Jugador').slice(0,16),old=G&&G.on?G.ps.find(p=>p.n==n):null;
+   if(G&&G.on){if(!old){c.send({t:'err',m:'La subasta ya empezó.'});return c.close()}old.u=c.peer}
+   else{if(PL.length+BT>=8){c.send({t:'err',m:'La sala está llena (máximo 8).'});return c.close()}if(!PL.some(p=>p.u==c.peer))PL.push({u:c.peer,n,t:Date.now()})}
+   if(!CN.includes(c))CN.push(c);bc();
+  });
+  c.on('close',()=>{CN=CN.filter(x=>x!=c);if(!(G&&G.on)){PL=PL.filter(p=>p.u!=c.peer);bc()}});
+ });
+ PE.on('error',()=>{});lobbyDraw();
+}
+async function jn(){
+ const n=$('#nm').value.trim()||'Jugador';CODE=$('#cd').value.trim().toUpperCase();
+ if(!CODE)return er('Escribe el código de la sala.');
+ if(typeof Peer=='undefined')return er('No se pudo cargar el modo online. Revisa tu conexión.');
+ er('Conectando…');G=null;
+ try{PE=await mkPeer()}catch(e){return er('No se pudo conectar. Prueba otra vez.')}
+ UID=PE.id;UNS.push(()=>PE.destroy());
+ PE.on('error',e=>{if(e.type=='peer-unavailable')er('No existe esa sala o el anfitrión no está conectado.')});
+ const c=PE.connect('subasta-'+CODE,{serialization:'json',reliable:true});GC=c;
+ const tm=setTimeout(()=>{if(!c.open)er('No se pudo entrar a la sala. Revisa el código.')},12000);
+ c.on('open',()=>{clearTimeout(tm);ON=1;HOST=0;c.send({t:'join',n})});
+ c.on('data',gm);
+ c.on('close',()=>{if(ON)lost('Se perdió la conexión con la sala.')});
+}
+function gm(m){
+ if(m.t=='lobby'){PL=m.pl;BT=m.bt||0;if(!G||!G.on)lobbyDraw()}
+ else if(m.t=='state'){const g=m.g;ME=g.ps.findIndex(p=>p.u==UID);setF(g.f);G={on:1,...g,cur:{n:g.cn,v:g.cv,o:g.o,cc:g.cc,cl:g.cl}};TL=g.tl||[];g.done?fin():draw()}
+ else if(m.t=='err')lost(m.m);
+}
+function bc(){
+ if(G&&G.on)pub(G.done?1:0);
+ else{CN.forEach(c=>c.open&&c.send({t:'lobby',pl:PL,bt:BT}));lobbyDraw()}
+}
+function bts(d){BT=Math.max(0,Math.min(8-PL.length,BT+d));bc()}
+function sh(){
+ const u=location.href.split('#')[0]+'#'+CODE;
+ if(navigator.share)navigator.share({title:'Subasta de fichajes',text:'Únete a mi sala '+CODE,url:u}).catch(()=>{});
+ else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>er('Enlace copiado'));
+}
+function lobbyDraw(){
+ $('#app').innerHTML=`<h1>🌐 Sala ${esc(CODE)}</h1><div class='card'><p>Código: <b>${esc(CODE)}</b>. Manda el enlace a tus amigos (pueden entrar desde cualquier lugar del mundo) o pásales el código.</p>${HOST?`<button class='g' style='width:100%;margin-bottom:8px' onclick='sh()'>Compartir enlace</button>`:''}${PL.map(p=>`<div>• ${esc(p.n)}${p.u==UID?' (tú)':''}</div>`).join('')}${HOST?`<div class='row' style='align-items:center;margin:8px 0'><button class='g' onclick='bts(-1)'>−</button><div class='c' style='flex:2'>🤖 Bots: <b>${BT}</b></div><button class='g' onclick='bts(1)'>+</button></div>`:`<div>🤖 Bots: ${BT}</div>`}<p class='mu'>${PL.length+BT}/8 participantes (mínimo 2)</p><p id='er' class='mu'></p>${HOST?`<button style='width:100%' ${PL.length+BT<2||PL.length+BT>8?'disabled':''} onclick='go()'>Empezar subasta</button>`:`<p class='mu'>Esperando a que el anfitrión empiece…</p>`}</div>`;
+}
+function go(){
+ setF(FM);const sec=POOLS[SEC],dk={T:rnd(parse(CO))};
+ for(const g of['P','D','M','F'])dk[g]=rnd(sec.filter(x=>grp(x.n)==g));
+ G={on:1,f:FM,sec,t0:Date.now(),tl:[],ps:[...PL.map(p=>({u:p.u,n:p.n,b:1000,sq:[]})),...Array.from({length:BT},(_,i)=>({n:'🤖 Bot '+(i+1),b:1000,sq:[],bot:1}))],dk,used:new Set(),s:0,cur:null,price:0,lead:-1,cnt:0,rev:null};
+ TL=G.tl;ME=G.ps.findIndex(p=>p.u==UID);T.log=[];nxt();
+}
+function pub(d){
+ const r=G.rev;
+ LS={f:G.f,o:G.cur?G.cur.o||0:0,ps:G.ps,s:G.s,price:G.price,base:G.base,lead:G.lead,cnt:G.cnt,rev:G.rev,cn:r?G.cur.n:'',cv:r?G.cur.v:0,cc:r?G.cur.cc||'':'',cl:r?G.cur.cl||'':'',done:d?1:0,tl:G.tl||[]};
+ CN.forEach(c=>c.open&&c.send({t:'state',g:LS}));
+}
+function sendBid(a){SEND({t:'bid',a})}
+function hb(u,a){
+ if(!G||!G.on)return;
+ const i=G.ps.findIndex(p=>p.u==u);if(i<0)return;
+ const p=G.ps[i],nb=G.lead<0?G.base:G.price+5;
+ if(G.rev||G.lead==i||p.sq.length!=G.s||!(a>=nb)||a%5||a>mx(p))return;
+ bid(i,a);
+}
+function pt(t){
+ const A=G.ps.find(p=>p.u==t.f),B=G.ps.find(p=>p.u==t.t),m=t.m;
+ const xi=A?A.sq.findIndex(s=>s.n==t.x):-1,yi=B?B.sq.findIndex(s=>s.n==t.y):-1;
+ if(!A||!B||A==B||(!t.x&&!t.y)||(t.x&&xi<0)||(t.y&&yi<0)||!Number.isFinite(m)||A.b-m<0||B.b+m<0){t.st='fail';return}
+ const x=t.x?A.sq.splice(xi,1)[0]:null,y=t.y?B.sq.splice(yi,1)[0]:null;
+ if(x&&y)[x.sl,y.sl]=[y.sl,x.sl];
+ if(y)A.sq.push(y);if(x)B.sq.push(x);
+ A.b-=m;B.b+=m;t.st='done';
+}
+function hm(u,m){
+ if(!G||!G.on)return;
+ if(m.t=='bid')return hb(u,m.a);
+ if(!G.done)return;
+ if(m.t=='prop'&&u!=m.to&&G.ps.some(p=>p.u==u)&&G.ps.some(p=>p.u==m.to)){
+  G.tl.unshift({id:Date.now()+Math.random().toString(36).slice(2,6),f:u,t:m.to,x:String(m.x||''),y:String(m.y||''),m:+m.m||0,st:'open',k:Date.now()});fin();
+ }
+ if(m.t=='ans'){
+  const t=G.tl.find(z=>z.id==m.id);
+  if(t&&t.st=='open'){
+   if(m.ok&&u==t.t){t.st='acc';pt(t)}
+   else if(!m.ok&&(u==t.t||u==t.f))t.st='no';
+   fin();
+  }
+ }
+}
+function prop(){
+ const A=G.ps[ME],B=G.ps[T.b],x=A.sq[T.pa],y=B.sq[T.pb],m=T.m||0;
+ if(!x&&!y){T.err='Elige al menos un jugador';return to()}
+ if(A.b-m<0||B.b+m<0){T.err='Saldo insuficiente';return to()}
+ T.err='';const msg={t:'prop',to:B.u,x:x?x.n:'',y:y?y.n:'',m};
+ HOST?hm(UID,msg):SEND(msg);T.m=0;to();
+}
+function ans(j,ok){const t=TL[j];if(!t)return;const msg={t:'ans',id:t.id,ok:!!ok};HOST?hm(UID,msg):SEND(msg)}
+
+location.hash.length>1?onl():setup();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
